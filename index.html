@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudeep K | Full Stack Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#ffffff;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --primary:#2563eb;
+    --primary-light:#dbeafe;
+    --shadow:0 10px 40px rgba(0,0,0,0.08);
+}
+
+.dark{
+    --bg:#0b1120;
+    --card:#111827;
+    --text:#f9fafb;
+    --muted:#9ca3af;
+    --border:#1f2937;
+    --primary:#60a5fa;
+    --primary-light:#1e3a8a;
+    --shadow:0 10px 40px rgba(0,0,0,0.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s ease;
+}
+
+.container{
+    width:min(1150px,92%);
+    margin:auto;
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.75);
+    border-bottom:1px solid var(--border);
+}
+
+.dark .navbar{
+    background:rgba(11,17,32,.85);
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-weight:800;
+    color:var(--primary);
+    font-size:1.3rem;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+
+.toggle-btn{
+    border:none;
+    cursor:pointer;
+    background:var(--primary);
+    color:white;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    background:var(--primary-light);
+    color:var(--primary);
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:18px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:16px;
+    margin-top:30px;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:14px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-secondary{
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.avatar{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:5rem;
+    font-weight:800;
+    margin:auto;
+    box-shadow:var(--shadow);
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.4rem;
+    margin-bottom:60px;
+}
+
+.grid{
+    display:grid;
+    gap:24px;
+}
+
+.skills-grid{
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+
+.skill{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.project-grid{
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:25px;
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    margin-bottom:12px;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.education-card{
+    max-width:700px;
+    margin:auto;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer{
+    padding:30px;
+    text-align:center;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+}
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero-content{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero-buttons{
+    justify-content:center;
+}
+
+.nav-links{
+    display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="container nav-container">
+<div class="logo">Sudeep K</div>
+
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="toggle-btn" onclick="toggleTheme()">🌙 Mode</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container hero-content">
+
+<div>
+<div class="badge">🚀 Available for Opportunities</div>
+
+<h1>Hi, I'm <span>Sudeep K</span><br>Full Stack Developer</h1>
+
+<p>
+Passionate Full Stack Developer with a strong interest in building modern web applications.
+A BCA graduate from VJPFG College (2025), focused on creating responsive, user-friendly,
+and scalable digital solutions while continuously learning new technologies.
+</p>
+
+<div class="hero-buttons">
+<a href="#projects" class="btn btn-primary">View Projects</a>
+<a href="#contact"  class="btn btn-secondary">Contact Me</a>
+</div>
+</div>
+
+<div>
+<div class="avatar">SK</div>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2 class="section-title hidden">About Me</h2>
+
+<div class="card hidden">
+<p>
+I am a fresher Full Stack Developer based in Bangalore, India. I enjoy transforming ideas into functional
+web applications and exploring modern technologies. My focus is on developing clean, efficient,
+and user-friendly software solutions while continuously enhancing my technical expertise.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title hidden">Skills</h2>
+
+<div class="grid skills-grid">
+
+<div class="skill hidden">HTML5</div>
+<div class="skill hidden">CSS3</div>
+<div class="skill hidden">JavaScript</div>
+<div class="skill hidden">Responsive Design</div>
+<div class="skill hidden">Django</div>
+<div class="skill hidden">Frontend Development</div>
+<div class="skill hidden">Web Development</div>
+<div class="skill hidden">MicroSoft Excel</div>
+<div class="skill hidden">Problem Solving</div>
+
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title hidden">Projects</h2>
+
+<div class="grid project-grid">
+
+<div class="card hidden">
+<h3>Rock</h3>
+<p>
+A JavaScript-based web application showcasing frontend development skills and interactive user experiences.
+</p>
+</div>
+
+<div class="card hidden">
+<h3>Hospital</h3>
+<p>
+A web project focused on healthcare management concepts, demonstrating application structure and interface design.
+</p>
+</div>
+
+<div class="card hidden">
+<h3>Currency Exchange</h3>
+<p>
+A JavaScript application for currency conversion and exchange calculations with dynamic user interaction.
+</p>
+</div>
+
+<div class="card hidden">
+<h3>SLM Project</h3>
+<p>
+An HTML-based project demonstrating webpage creation, layout design, and responsive web development fundamentals.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+
+<h2 class="section-title hidden">Education</h2>
+
+<div class="card education-card hidden">
+<h3>Bachelor of Computer Applications (BCA)</h3>
+<p>
+<strong>College:</strong> VJPFG College<br><br>
+<strong>Graduation Year:</strong> 2025
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container contact">
+
+<h2 class="section-title hidden">Get In Touch</h2>
+
+<div class="card hidden">
+<p><strong>Email:</strong></p>
+<p>
+<a href="mailto:sudeepsudee0009@gmail.com">
+sudeepsudee0009@gmail.com
+</a>
+</p>
+
+<br>
+
+<p><strong>LinkedIn:</strong></p>
+<p>
+<a href="https://linkedin.com/in/sudeep-k-513699225" target="_blank">
+linkedin.com/in/sudeep-k-513699225
+</a>
+</p>
+
+<br>
+
+<p><strong>GitHub:</strong></p>
+<p>
+<a href="https://github.com/sudee009" target="_blank">
+github.com/sudee009
+</a>
+</p>
+
+<br>
+
+<p><strong>Location:</strong> Bangalore, India</p>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+© 2025 Sudeep K • Full Stack Developer
+</footer>
+
+<script>
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem(
+"theme",
+document.body.classList.contains("dark")
+? "dark"
+: "light"
+);
+}
+
+if(localStorage.getItem("theme")==="dark"){
+document.body.classList.add("dark");
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{
+threshold:.15
+});
+
+document.querySelectorAll(".hidden").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
